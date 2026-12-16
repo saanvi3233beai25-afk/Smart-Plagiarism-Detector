@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Plagiarism Detector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Smart <mark>Plagiarism</mark> Detector</h1>
+  <p>Add two or more documents to compare them pairwise and highlight matching phrases.</p>
+</header>
+<main>
+  <section aria-labelledby="h-docs">
+    <h2 id="h-docs">Documents</h2>
+    <div id="drop" class="drop">
+      <label class="button ghost">Choose .txt files<input id="files" type="file" accept=".txt" multiple hidden></label>
+      <span>Or drag and drop your files here.</span>
+    </div>
+    <div id="docs"></div>
+    <div class="row">
+      <button id="add" class="ghost">+ Add document</button>
+      <button id="sample" class="ghost">Load example</button>
+      <button id="compare">Compare documents</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" aria-labelledby="h-results" hidden>
+    <h2 id="h-results">Results</h2>
+    <div id="pairs"></div>
+  </section>
+
+  <section aria-labelledby="h-history">
+    <h2 id="h-history">History</h2>
+    <p id="storage" class="muted"></p>
+    <dl id="stats"></dl>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Documents</th><th>Match</th><th>Date</th><th>Note</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <a class="button ghost" href="/api/export">Export CSV</a>
+      <label class="button ghost">Import CSV<input id="import" type="file" accept=".csv" hidden></label>
+      <button id="clear" class="danger">Delete all</button>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
